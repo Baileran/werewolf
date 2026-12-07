@@ -488,7 +488,7 @@ const isMain = process.argv[1] && pathToFileURL(process.argv[1]).href === import
 if (isMain) {
   start(DEFAULT_PORT).then(({ port }) => {
     console.log('');
-    console.log('  身份牌 · 狼人杀发牌器已启动');
+    console.log('  狼人杀 · 发牌器已启动');
     console.log(`  本机：    http://localhost:${port}`);
     for (const addr of lanAddresses(port)) {
       console.log(`  局域网：  ${addr}   <- 手机连同一个 WiFi 打开这个`);
