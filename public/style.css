@@ -99,12 +99,14 @@ input { color: var(--text); }
 
 .hero { text-align: center; }
 .hero-mark {
-  font-size: 44px;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto;
   color: var(--gold);
-  opacity: .9;
-  line-height: 1;
-  text-shadow: 0 0 36px rgba(227,182,100,.45);
+  opacity: .92;
+  filter: drop-shadow(0 0 18px rgba(227, 182, 100, .5));
 }
+.hero-mark svg { display: block; width: 100%; height: 100%; fill: currentColor; }
 .hero h1 {
   margin: 10px 0 6px;
   font-size: 30px;
@@ -145,7 +147,8 @@ input { color: var(--text); }
 .or { display: flex; align-items: center; gap: 12px; color: #6f6786; font-size: 12px; }
 .or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
 
-.foot { color: #6f6786; font-size: 12px; line-height: 1.7; text-align: center; margin: 0; }
+.foot { color: #6f6786; font-size: 12px; line-height: 1.9; text-align: center; margin: 0; }
+.foot a { color: var(--gold-dim); text-decoration: none; border-bottom: 1px solid rgba(168,131,74,.35); }
 
 /* ---------------- 选序号 ---------------- */
 
