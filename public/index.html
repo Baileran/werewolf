@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#131019" />
+<meta name="format-detection" content="telephone=no" />
+<meta name="description" content="线下狼人杀，线上发身份牌。主持人主持流程，玩家在自己手机上查看身份、投票。" />
+<title>身份牌 · 狼人杀</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- 首页 -->
+  <section id="home" class="screen">
+    <div class="hero">
+      <div class="hero-mark">☾</div>
+      <h1>身 份 牌</h1>
+      <p class="hero-sub">线下狼人杀 · 线上发身份</p>
+    </div>
+
+    <div class="panel">
+      <label class="field">
+        <span>你的昵称</span>
+        <input id="nameInput" maxlength="8" placeholder="不填就叫「玩家」" autocomplete="off" />
+      </label>
+
+      <button class="btn primary block" data-act="create">我是主持人 · 创建房间</button>
+
+      <div class="or"><span>或者加入朋友的房间</span></div>
+
+      <div class="joinrow">
+        <input id="codeInput" inputmode="numeric" maxlength="4" placeholder="4 位房间码" autocomplete="off" />
+        <button class="btn block" data-act="join">加入</button>
+      </div>
+    </div>
+
+    <p class="foot">主持人创建房间后，把房间码发到微信群，大家用手机打开同一个网址就行。</p>
+  </section>
+
+  <!-- 选序号 -->
+  <section id="seats" class="screen hidden">
+    <div class="seats-head">
+      <h2>选一个序号</h2>
+      <p id="seatSub" class="dim"></p>
+    </div>
+    <div id="seatGrid" class="seatgrid"></div>
+    <button class="btn ghost block" data-act="back">返回</button>
+  </section>
+
+  <!-- 房间 -->
+  <section id="room" class="screen hidden">
+    <header class="topbar">
+      <div class="roomcode"><small>房间</small><b id="rCode">----</b></div>
+      <div class="topright">
+        <button class="iconbtn" data-act="copy" title="复制邀请链接">⤴</button>
+        <button class="iconbtn hidden" id="settingsBtn" data-act="settings" title="卡牌设置">⚙</button>
+      </div>
+    </header>
+    <main id="view" class="view"></main>
+    <div id="actionbar" class="actionbar"></div>
+  </section>
+
+</div>
+
+<div id="sheet" class="sheet hidden">
+  <div class="sheet-panel" id="sheetCard"></div>
+</div>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-panel" id="modalCard"></div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
