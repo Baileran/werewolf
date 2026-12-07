@@ -1,0 +1,14 @@
+{
+  "name": "werewolf-dealer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "线下狼人杀 · 线上发身份牌（房间码 + 抽牌 + 投票 + 出局 + 亮牌）",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/engine.test.js && node test/ui.test.js && node test/ws.js"
+  }
+}
