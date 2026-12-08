@@ -144,7 +144,7 @@ function handle(m) {
     if (S.screen === 'seats' && S.peek) send({ t: 'peek', code: S.peek.code });
     return;
   }
-  if (m.t === 'kicked') {
+  if (m.t === 'kicked' || m.t === 'closed') {
     LS.del('ww_sess');
     S.code = '';
     S.token = '';
@@ -235,27 +235,29 @@ function renderHost(v) {
 }
 
 function hostBar(v) {
+  const dissolve = `<button class="btn ghost block" data-act="dissolve">解散房间</button>`;
   switch (v.phase) {
     case 'lobby': {
       const full = v.playerCount === v.capacity && v.playerCount > 0;
       return `<button class="btn primary block" data-act="startDraw" ${full ? '' : 'disabled'}>
           ${full ? '开始发牌' : `开始发牌 · 还差 ${v.capacity - v.playerCount} 人`}
         </button>
-        <button class="btn ghost block" data-act="settings">身份牌设置</button>`;
+        <button class="btn ghost block" data-act="settings">身份牌设置</button>
+        ${dissolve}`;
     }
     case 'draw':
-      return `<button class="btn primary block" data-act="forceDraw">全部翻开（${v.drawnCount}/${v.playerCount}）</button>`;
+      return `<button class="btn primary block" data-act="forceDraw">全部翻开（${v.drawnCount}/${v.playerCount}）</button>${dissolve}`;
     case 'play':
       return `<button class="btn primary block" data-act="startVote">开始投票</button>
-        <button class="btn danger block" data-act="endGame">结束游戏</button>`;
+        <button class="btn danger block" data-act="endGame">结束游戏</button>${dissolve}`;
     case 'vote':
       return `<button class="btn primary block" data-act="endVote">提前结束投票（${v.voteProgress.voted}/${v.voteProgress.total}）</button>
-        <button class="btn danger block" data-act="endGame">结束游戏</button>`;
+        <button class="btn danger block" data-act="endGame">结束游戏</button>${dissolve}`;
     case 'result':
       return `<button class="btn primary block" data-act="closeResult">继续游戏</button>
-        <button class="btn danger block" data-act="endGame">结束游戏</button>`;
+        <button class="btn danger block" data-act="endGame">结束游戏</button>${dissolve}`;
     case 'over':
-      return `<button class="btn primary block" data-act="reset">再来一局</button>`;
+      return `<button class="btn primary block" data-act="reset">再来一局</button>${dissolve}`;
     default:
       return '';
   }
@@ -453,6 +455,15 @@ function confirmEndGame() {
   $('#modal').classList.remove('hidden');
 }
 
+function confirmDissolve() {
+  $('#modalCard').innerHTML = `
+    <div class="sethead"><b>解散房间</b></div>
+    <div class="hintbox">房间里的所有人都会被移出，本局数据清空，房间号作废。确定解散吗？</div>
+    <button class="btn danger block" data-act="dissolveDo">确定解散</button>
+    <button class="btn ghost block" data-act="closeModal">取消</button>`;
+  $('#modal').classList.remove('hidden');
+}
+
 /* ---------------------------------------------------------------- 卡牌设置 */
 
 function openSettings() {
@@ -606,14 +617,18 @@ function doPickSeat(seat) {
   send({ t: 'join', code: S.peek.code, name: typed || `${seat} 号`, seat });
 }
 
-function doLeave() {
-  send({ t: 'leave' });
+function doLeaveLocal() {
   LS.del('ww_sess');
   S.view = null;
   S.code = '';
   S.token = '';
   S.isHost = false;
   showScreen('home');
+}
+
+function doLeave() {
+  send({ t: 'leave' });
+  doLeaveLocal();
 }
 
 function toggleCard() {
@@ -645,6 +660,8 @@ document.addEventListener('click', (e) => {
     case 'closeResult': send({ t: 'closeResult' }); break;
     case 'endGame': confirmEndGame(); break;
     case 'endGameDo': send({ t: 'endGame' }); closeModal(); break;
+    case 'dissolve': confirmDissolve(); break;
+    case 'dissolveDo': send({ t: 'leave' }); closeModal(); doLeaveLocal(); break;
     case 'reset': send({ t: 'reset' }); break;
     case 'seatTap': openSeatSheet(seat); break;
     case 'setOut': send({ t: 'setOut', seat, out: el.dataset.out === '1' }); closeSheet(); break;
