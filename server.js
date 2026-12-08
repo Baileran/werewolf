@@ -365,7 +365,18 @@ function handleMessage(conn, raw) {
       const room = conn.room;
       if (!room) return;
       if (conn.isHost) {
+        // 主持人离开 = 解散房间：通知所有人并销毁
+        for (const pc of room.conns.values()) {
+          try {
+            if (pc.open) pc.send({ t: 'closed', msg: '主持人已解散房间' });
+          } catch { /* ignore */ }
+          pc.room = null;
+          pc.playerId = null;
+          pc.isHost = false;
+        }
+        room.conns.clear();
         room.hostConn = null;
+        rooms.delete(room.code);
         conn.room = null;
         conn.isHost = false;
       } else if (conn.playerId) {
